@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "title": "Finish React lab activity",
+    "subject": "Web Development",
+    "dueDate": "2026-11-20",
+    "completed": false
+  },
+  {
+    "id": 2,
+    "title": "Study for DSA quiz",
+    "subject": "Data Structures",
+    "dueDate": "2026-11-22",
+    "completed": false
+  }
+]
