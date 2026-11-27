@@ -7,142 +7,101 @@ import { Task } from "@/types/task";
 
 const STORAGE_KEY = "studytask_tasks";
 
-function TaskFormContent() {
+function TaskForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  // Detect ?id= query parameter
+  // If a ?id= query param is in the URL, we are in Edit Mode
   const idParam = searchParams.get("id");
-  const isEditMode = Boolean(idParam);
   const taskId = idParam ? parseInt(idParam, 10) : null;
+  const isEditMode = Boolean(taskId);
 
-  const [title, setTitle] = useState<string>("");
-  const [subject, setSubject] = useState<string>("");
-  const [dueDate, setDueDate] = useState<string>("");
-  const [completed, setCompleted] = useState<boolean>(false);
+  // Controlled form inputs
+  const [title, setTitle] = useState("");
+  const [subject, setSubject] = useState("");
+  const [dueDate, setDueDate] = useState("");
+  const [completed, setCompleted] = useState(false);
 
-  const [errors, setErrors] = useState<{
-    title?: string;
-    subject?: string;
-    dueDate?: string;
-  }>({});
+  // Form error message
+  const [errorMessage, setErrorMessage] = useState("");
 
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [taskNotFound, setTaskNotFound] = useState<boolean>(false);
-
+  // Load task details when editing an existing task
   useEffect(() => {
-    const savedData = localStorage.getItem(STORAGE_KEY);
-    const existingTasks: Task[] = savedData ? JSON.parse(savedData) : [];
+    if (!isEditMode || !taskId) return;
 
-    if (isEditMode && taskId !== null) {
-      const taskToEdit = existingTasks.find((task) => task.id === taskId);
-      if (taskToEdit) {
-        setTitle(taskToEdit.title);
-        setSubject(taskToEdit.subject);
-        setDueDate(taskToEdit.dueDate);
-        setCompleted(taskToEdit.completed);
-      } else {
-        setTaskNotFound(true);
-      }
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return;
+
+    const tasks: Task[] = JSON.parse(saved);
+    const existingTask = tasks.find((t) => t.id === taskId);
+
+    if (existingTask) {
+      setTitle(existingTask.title);
+      setSubject(existingTask.subject);
+      setDueDate(existingTask.dueDate);
+      setCompleted(existingTask.completed);
     }
-
-    setIsLoading(false);
   }, [isEditMode, taskId]);
 
-  const validateForm = (): boolean => {
-    const newErrors: { title?: string; subject?: string; dueDate?: string } = {};
-    if (!title.trim()) newErrors.title = "Task title is required.";
-    if (!subject.trim()) newErrors.subject = "Subject is required.";
-    if (!dueDate) newErrors.dueDate = "Due date is required.";
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
-
+  // Handle saving the task
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!validateForm()) return;
 
-    const savedData = localStorage.getItem(STORAGE_KEY);
-    const existingTasks: Task[] = savedData ? JSON.parse(savedData) : [];
+    // 1. Validate required fields
+    if (!title.trim() || !subject.trim() || !dueDate) {
+      setErrorMessage("Please fill in all fields (Task Title, Subject, and Due Date).");
+      return;
+    }
 
-    if (isEditMode && taskId !== null) {
-      const updatedTasks = existingTasks.map((task) =>
-        task.id === taskId
-          ? {
-              ...task,
-              title: title.trim(),
-              subject: subject.trim(),
-              dueDate,
-              completed,
-            }
-          : task
+    // 2. Get current tasks from localStorage
+    const saved = localStorage.getItem(STORAGE_KEY);
+    const tasks: Task[] = saved ? JSON.parse(saved) : [];
+
+    // 3. Either update existing task or create a new one
+    if (isEditMode && taskId) {
+      const updatedTasks = tasks.map((t) =>
+        t.id === taskId
+          ? { ...t, title: title.trim(), subject: subject.trim(), dueDate, completed }
+          : t
       );
       localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedTasks));
     } else {
-      const newId =
-        existingTasks.length > 0
-          ? Math.max(...existingTasks.map((t) => t.id)) + 1
-          : 1;
-
       const newTask: Task = {
-        id: newId,
+        id: Date.now(),
         title: title.trim(),
         subject: subject.trim(),
         dueDate,
-        completed: false, // Default: Pending
+        completed: false, // Newly created tasks always default to Pending (false)
       };
-
-      const updatedTasks = [...existingTasks, newTask];
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedTasks));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...tasks, newTask]));
     }
 
+    // 4. Return to the Task List Page
     router.push("/tasks");
   };
 
-  if (isLoading) {
-    return (
-      <div className="max-w-2xl mx-auto px-4 py-12">
-        <div className="bg-white border border-slate-200 rounded-2xl p-8 sm:p-10 shadow-sm text-center">
-          <p className="text-sm text-slate-500">Loading task details...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (taskNotFound) {
-    return (
-      <div className="max-w-2xl mx-auto px-4 py-12">
-        <div className="bg-white border border-slate-200 rounded-2xl p-8 sm:p-10 shadow-sm text-center">
-          <h2 className="text-xl font-bold text-[#0b114d] mb-2">Task Not Found</h2>
-          <p className="text-sm text-slate-500 mb-6">
-            The task you are trying to edit does not exist or has been deleted.
-          </p>
-          <Link
-            href="/tasks"
-            className="px-5 py-2.5 rounded-lg text-sm font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 hover:border-slate-400 transition-colors inline-block"
-          >
-            Return to Tasks
-          </Link>
-        </div>
-      </div>
-    );
-  }
-
   return (
     <div className="max-w-2xl mx-auto px-4 py-12">
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-[0_2px_4px_rgba(0,0,0,0.02)]">
-        <h1 className="text-2xl sm:text-[26px] font-bold text-[#0b114d] tracking-tight">
+      <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-sm">
+        {/* Form Title & Subtitle */}
+        <h1 className="text-2xl font-bold text-[#0b114d]">
           {isEditMode ? "Edit Task" : "Add Task"}
         </h1>
-        <p className="text-sm text-slate-500 mt-1 mb-7">
+        <p className="text-sm text-slate-500 mt-1 mb-6">
           {isEditMode
             ? "Update the task details, then save your changes."
             : "Enter the task details, then save."}
         </p>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
-          {/* Task Title */}
+        {/* Validation Error Banner */}
+        {errorMessage && (
+          <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-2.5 rounded-lg text-sm mb-5">
+            {errorMessage}
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+          {/* Field 1: Task Title */}
           <div className="flex flex-col gap-1.5">
             <label htmlFor="taskTitle" className="text-sm font-semibold text-slate-800">
               Task Title
@@ -154,18 +113,13 @@ function TaskFormContent() {
               value={title}
               onChange={(e) => {
                 setTitle(e.target.value);
-                if (errors.title) setErrors((prev) => ({ ...prev, title: undefined }));
+                setErrorMessage("");
               }}
-              className={`w-full px-3.5 py-2.5 text-sm border rounded-lg bg-white text-slate-800 outline-none transition-all placeholder:text-slate-400 focus:ring-2 ${
-                errors.title
-                  ? "border-red-400 focus:border-red-500 focus:ring-red-100"
-                  : "border-slate-300 focus:border-[#5550be] focus:ring-[#5550be]/15"
-              }`}
+              className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg outline-none focus:border-[#5550be] transition-colors"
             />
-            {errors.title && <span className="text-xs text-red-600">{errors.title}</span>}
           </div>
 
-          {/* Subject (Simple Text Input) */}
+          {/* Field 2: Subject (Simple text input, independent of other modules) */}
           <div className="flex flex-col gap-1.5">
             <label htmlFor="taskSubject" className="text-sm font-semibold text-slate-800">
               Subject
@@ -177,18 +131,13 @@ function TaskFormContent() {
               value={subject}
               onChange={(e) => {
                 setSubject(e.target.value);
-                if (errors.subject) setErrors((prev) => ({ ...prev, subject: undefined }));
+                setErrorMessage("");
               }}
-              className={`w-full px-3.5 py-2.5 text-sm border rounded-lg bg-white text-slate-800 outline-none transition-all placeholder:text-slate-400 focus:ring-2 ${
-                errors.subject
-                  ? "border-red-400 focus:border-red-500 focus:ring-red-100"
-                  : "border-slate-300 focus:border-[#5550be] focus:ring-[#5550be]/15"
-              }`}
+              className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg outline-none focus:border-[#5550be] transition-colors"
             />
-            {errors.subject && <span className="text-xs text-red-600">{errors.subject}</span>}
           </div>
 
-          {/* Due Date */}
+          {/* Field 3: Due Date */}
           <div className="flex flex-col gap-1.5">
             <label htmlFor="taskDueDate" className="text-sm font-semibold text-slate-800">
               Due Date
@@ -199,20 +148,15 @@ function TaskFormContent() {
               value={dueDate}
               onChange={(e) => {
                 setDueDate(e.target.value);
-                if (errors.dueDate) setErrors((prev) => ({ ...prev, dueDate: undefined }));
+                setErrorMessage("");
               }}
-              className={`w-full px-3.5 py-2.5 text-sm border rounded-lg bg-white text-slate-800 outline-none transition-all focus:ring-2 ${
-                errors.dueDate
-                  ? "border-red-400 focus:border-red-500 focus:ring-red-100"
-                  : "border-slate-300 focus:border-[#5550be] focus:ring-[#5550be]/15"
-              }`}
+              className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg outline-none focus:border-[#5550be] transition-colors"
             />
-            {errors.dueDate && <span className="text-xs text-red-600">{errors.dueDate}</span>}
           </div>
 
-          {/* Completion Status Toggle (Visible in Edit Mode) */}
+          {/* Field 4: Status Checkbox (only displayed in Edit Mode) */}
           {isEditMode && (
-            <div className="flex items-center gap-2.5 p-3.5 bg-slate-50 border border-slate-200 rounded-lg mt-1">
+            <div className="flex items-center gap-2.5 p-3.5 bg-slate-50 border border-slate-200 rounded-lg">
               <input
                 id="taskStatus"
                 type="checkbox"
@@ -226,18 +170,17 @@ function TaskFormContent() {
             </div>
           )}
 
-          {/* Buttons */}
+          {/* Action Buttons: Cancel and Save */}
           <div className="flex items-center justify-end gap-3 mt-4 pt-2">
-            <button
-              type="button"
-              onClick={() => router.push("/tasks")}
-              className="px-5 py-2.5 rounded-lg text-sm font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 hover:border-slate-400 transition-colors"
+            <Link
+              href="/tasks"
+              className="px-5 py-2.5 rounded-lg text-sm font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors"
             >
               Cancel
-            </button>
+            </Link>
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-lg text-sm font-semibold bg-[#5550be] hover:bg-[#4742a7] text-white shadow-sm transition-colors"
+              className="px-6 py-2.5 rounded-lg text-sm font-semibold bg-[#5550be] hover:bg-[#4742a7] text-white transition-colors"
             >
               {isEditMode ? "Save Changes" : "Save Task"}
             </button>
@@ -248,18 +191,11 @@ function TaskFormContent() {
   );
 }
 
+// Next.js App Router requires searchParams readers to be wrapped in a Suspense boundary
 export default function TaskFormPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="max-w-2xl mx-auto px-4 py-12">
-          <div className="bg-white border border-slate-200 rounded-2xl p-8 sm:p-10 shadow-sm text-center">
-            <p className="text-sm text-slate-500">Loading form...</p>
-          </div>
-        </div>
-      }
-    >
-      <TaskFormContent />
+    <Suspense fallback={<div className="p-10 text-center text-slate-500">Loading form...</div>}>
+      <TaskForm />
     </Suspense>
   );
 }
