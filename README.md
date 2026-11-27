@@ -30,7 +30,7 @@ The application consists of three main modules:
 - Add new tasks.
 - Edit existing tasks.
 - Delete tasks.
-- Mark tasks as completed or pending.
+- Mark tasks as completed or pending or overdue.
 - Filter tasks by their completion status.
 
 ### 2. Subject Management
