@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import styles from "./Navbar.module.css";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -11,34 +10,51 @@ export default function Navbar() {
   const isTasksActive = pathname.startsWith("/tasks");
 
   return (
-    <header className={styles.navbar}>
-      <Link href="/tasks" className={styles.brand}>
-        <div className={styles.logoIcon}>S</div>
-        <span className={styles.brandName}>StudyTask</span>
+    <header className="w-full bg-[#0c124e] px-4 sm:px-10 h-16 flex items-center justify-between">
+      {/* Brand / Logo */}
+      <Link href="/tasks" className="flex items-center gap-3 no-underline">
+        <div className="w-8 h-8 rounded-lg bg-[#b8c4f5] text-[#0c124e] font-extrabold text-lg flex items-center justify-center">
+          S
+        </div>
+        <span className="text-white font-bold text-lg tracking-tight">StudyTask</span>
       </Link>
 
+      {/* Navigation Links */}
       <nav>
-        <ul className={styles.navLinks}>
+        <ul className="flex items-center gap-2 sm:gap-6 list-none m-0 p-0">
           <li>
             <Link
               href="/tasks"
-              className={`${styles.navLink} ${isTasksActive ? styles.activeNavLink : ""}`}
+              className={`px-3.5 py-1.5 rounded-full text-sm font-semibold transition-colors ${
+                isTasksActive
+                  ? "bg-[#4949a3] text-white"
+                  : "text-slate-300 hover:text-white"
+              }`}
             >
               Tasks
             </Link>
           </li>
           <li>
-            <Link href="/subjects" className={styles.navLink}>
+            <Link
+              href="/subjects"
+              className="px-3.5 py-1.5 rounded-full text-sm font-medium text-slate-300 hover:text-white transition-colors"
+            >
               Subjects
             </Link>
           </li>
           <li>
-            <Link href="/overview" className={styles.navLink}>
+            <Link
+              href="/overview"
+              className="px-3.5 py-1.5 rounded-full text-sm font-medium text-slate-300 hover:text-white transition-colors"
+            >
               Overview
             </Link>
           </li>
           <li>
-            <Link href="/progress" className={styles.navLink}>
+            <Link
+              href="/progress"
+              className="px-3.5 py-1.5 rounded-full text-sm font-medium text-slate-300 hover:text-white transition-colors"
+            >
               Progress
             </Link>
           </li>

@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Task } from "@/types/task";
-import styles from "./tasks.module.css";
 
 const STORAGE_KEY = "studytask_tasks";
 
@@ -98,41 +97,64 @@ export default function TasksPage() {
   });
 
   return (
-    <div className={styles.container}>
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
       {/* Page Header */}
-      <div className={styles.header}>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div>
-          <h1 className={styles.title}>Tasks</h1>
-          <p className={styles.subtitle}>Track what you need to finish and when it is due.</p>
+          <h1 className="text-3xl font-bold text-[#0b114d] tracking-tight">Tasks</h1>
+          <p className="text-sm sm:text-base text-slate-500 mt-1">
+            Track what you need to finish and when it is due.
+          </p>
         </div>
-        <Link href="/tasks/form" className={styles.addButton}>
-          + Add Task
-        </Link>
+        <div>
+          <Link
+            href="/tasks/form"
+            className="bg-[#5550be] hover:bg-[#4742a7] text-white px-5 py-2.5 rounded-lg text-sm font-semibold inline-flex items-center gap-1.5 shadow-sm transition-colors"
+          >
+            + Add Task
+          </Link>
+        </div>
       </div>
 
       {/* Error Message if any */}
-      {errorMessage && <div className={styles.errorMessage}>{errorMessage}</div>}
+      {errorMessage && (
+        <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm mb-6">
+          {errorMessage}
+        </div>
+      )}
 
       {/* Filter Tabs */}
-      <div className={styles.filterRow}>
+      <div className="flex items-center gap-2.5 mb-7">
         <button
           type="button"
-          className={`${styles.filterButton} ${filter === "all" ? styles.activeFilter : ""}`}
           onClick={() => setFilter("all")}
+          className={`px-4 py-1.5 rounded-full text-sm transition-all ${
+            filter === "all"
+              ? "bg-[#5550be] text-white font-semibold"
+              : "bg-white text-slate-600 border border-slate-300 hover:border-slate-400 hover:text-slate-800 font-medium"
+          }`}
         >
           All
         </button>
         <button
           type="button"
-          className={`${styles.filterButton} ${filter === "pending" ? styles.activeFilter : ""}`}
           onClick={() => setFilter("pending")}
+          className={`px-4 py-1.5 rounded-full text-sm transition-all ${
+            filter === "pending"
+              ? "bg-[#5550be] text-white font-semibold"
+              : "bg-white text-slate-600 border border-slate-300 hover:border-slate-400 hover:text-slate-800 font-medium"
+          }`}
         >
           Pending
         </button>
         <button
           type="button"
-          className={`${styles.filterButton} ${filter === "completed" ? styles.activeFilter : ""}`}
           onClick={() => setFilter("completed")}
+          className={`px-4 py-1.5 rounded-full text-sm transition-all ${
+            filter === "completed"
+              ? "bg-[#5550be] text-white font-semibold"
+              : "bg-white text-slate-600 border border-slate-300 hover:border-slate-400 hover:text-slate-800 font-medium"
+          }`}
         >
           Completed
         </button>
@@ -140,75 +162,89 @@ export default function TasksPage() {
 
       {/* Loading State */}
       {isLoading ? (
-        <div className={styles.messageCard}>
-          <p className={styles.messageText}>Loading academic tasks...</p>
+        <div className="bg-white border border-dashed border-slate-300 rounded-xl p-12 text-center mt-3">
+          <p className="text-sm text-slate-500">Loading academic tasks...</p>
         </div>
       ) : filteredTasks.length === 0 ? (
         /* Empty State */
-        <div className={styles.messageCard}>
-          <h3 className={styles.messageTitle}>No tasks found</h3>
-          <p className={styles.messageText}>
+        <div className="bg-white border border-dashed border-slate-300 rounded-xl p-12 text-center mt-3">
+          <h3 className="text-lg font-semibold text-[#0b114d] mb-2">No tasks found</h3>
+          <p className="text-sm text-slate-500 mb-5">
             {filter === "all"
               ? "You don't have any academic tasks yet. Click below to add your first task!"
               : `There are currently no ${filter} tasks.`}
           </p>
-          <Link href="/tasks/form" className={styles.addButton}>
+          <Link
+            href="/tasks/form"
+            className="bg-[#5550be] hover:bg-[#4742a7] text-white px-5 py-2.5 rounded-lg text-sm font-semibold inline-flex items-center gap-1.5 shadow-sm transition-colors"
+          >
             + Add Task
           </Link>
         </div>
       ) : (
         /* Task List Table */
         <div>
-          {/* Table Header Labels */}
-          <div className={styles.tableHeader}>
+          {/* Table Header Labels (Desktop) */}
+          <div className="hidden md:grid grid-cols-[44px_2.5fr_2fr_1.5fr_1.2fr_130px] items-center px-5 mb-3 text-xs font-semibold text-slate-500">
             <span aria-hidden="true"></span>
             <span>Task</span>
             <span>Subject</span>
             <span>Due date</span>
             <span>Status</span>
-            <span style={{ textAlign: "right" }}>Actions</span>
+            <span className="text-right">Actions</span>
           </div>
 
           {/* List of Tasks */}
-          <div className={styles.taskList}>
+          <div className="flex flex-col gap-3">
             {filteredTasks.map((task) => (
-              <div key={task.id} className={styles.taskCard}>
+              <div
+                key={task.id}
+                className="bg-white border border-slate-200 hover:border-slate-300 rounded-xl p-4 sm:px-5 sm:py-4.5 shadow-[0_1px_2px_rgba(0,0,0,0.02)] hover:shadow-sm transition-all md:grid md:grid-cols-[44px_2.5fr_2fr_1.5fr_1.2fr_130px] md:items-center flex flex-col gap-3"
+              >
                 {/* Custom Checkbox Toggle */}
-                <div className={styles.checkboxContainer}>
+                <div className="flex items-center">
                   <button
                     type="button"
-                    className={`${styles.customCheckbox} ${
-                      task.completed ? styles.customCheckboxChecked : ""
-                    }`}
                     onClick={() => handleToggleComplete(task.id)}
                     aria-label={`Mark "${task.title}" as ${
                       task.completed ? "pending" : "completed"
                     }`}
+                    className={`w-5 h-5 rounded border-2 flex items-center justify-center cursor-pointer transition-colors ${
+                      task.completed
+                        ? "bg-[#5550be] border-[#5550be] text-white text-xs font-bold"
+                        : "bg-white border-slate-300 hover:border-[#5550be]"
+                    }`}
                   >
-                    {task.completed && <span className={styles.checkIcon}>✓</span>}
+                    {task.completed && <span>✓</span>}
                   </button>
                 </div>
 
                 {/* Title */}
                 <div
-                  className={`${styles.taskTitle} ${
-                    task.completed ? styles.taskTitleCompleted : ""
+                  className={`text-sm sm:text-[15px] pr-2 break-words ${
+                    task.completed
+                      ? "text-slate-400 font-normal"
+                      : "text-[#0b114d] font-semibold"
                   }`}
                 >
                   {task.title}
                 </div>
 
                 {/* Subject */}
-                <div className={styles.taskSubject}>{task.subject}</div>
+                <div className="text-sm text-slate-500">{task.subject}</div>
 
                 {/* Due Date */}
-                <div className={styles.taskDueDate}>{formatDate(task.dueDate)}</div>
+                <div className="text-sm font-medium text-[#0b114d]">
+                  {formatDate(task.dueDate)}
+                </div>
 
                 {/* Status Badge */}
                 <div>
                   <span
-                    className={`${styles.statusBadge} ${
-                      task.completed ? styles.statusCompleted : styles.statusPending
+                    className={`inline-block px-3 py-0.5 rounded-full text-xs font-semibold ${
+                      task.completed
+                        ? "bg-emerald-100 text-emerald-800"
+                        : "bg-amber-100 text-amber-800"
                     }`}
                   >
                     {task.completed ? "Completed" : "Pending"}
@@ -216,14 +252,17 @@ export default function TasksPage() {
                 </div>
 
                 {/* Actions: Edit and Delete */}
-                <div className={styles.actions}>
-                  <Link href={`/tasks/form?id=${task.id}`} className={styles.editButton}>
+                <div className="flex items-center justify-start md:justify-end gap-2 pt-2 md:pt-0 border-t md:border-t-0 border-slate-100">
+                  <Link
+                    href={`/tasks/form?id=${task.id}`}
+                    className="px-3.5 py-1.5 rounded-md text-xs font-medium bg-white border border-slate-300 text-[#0b114d] hover:bg-slate-50 hover:border-slate-400 transition-colors"
+                  >
                     Edit
                   </Link>
                   <button
                     type="button"
-                    className={styles.deleteButton}
                     onClick={() => handleDeleteTask(task.id)}
+                    className="px-3.5 py-1.5 rounded-md text-xs font-medium bg-white border border-red-200 text-red-600 hover:bg-red-50 hover:border-red-300 transition-colors"
                   >
                     Delete
                   </button>
