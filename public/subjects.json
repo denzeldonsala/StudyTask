@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Web Development",
+    "code": "CSIT340",
+    "instructor": "Mr. Smith"
+  },
+  {
+    "id": 2,
+    "name": "Data Structures and Algorithms",
+    "code": "CSIT221",
+    "instructor": "Ms. Garcia"
+  },
+  {
+    "id": 3,
+    "name": "Database Management Systems",
+    "code": "CSIT327",
+    "instructor": "Mr. Reyes"
+  }
+]
