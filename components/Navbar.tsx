@@ -9,6 +9,9 @@ export default function Navbar() {
   // Highlight Tasks tab if we are anywhere in /tasks
   const isTasksActive = pathname.startsWith("/tasks");
 
+  // Highlight Schedules tab if we are anywhere in /schedules
+  const isSchedulesActive = pathname.startsWith("/schedules");
+
   return (
     <header className="w-full bg-[#0c124e] px-4 sm:px-10 h-16 flex items-center justify-between">
       {/* Brand / Logo */}
@@ -40,6 +43,18 @@ export default function Navbar() {
               className="px-3.5 py-1.5 rounded-full text-sm font-medium text-slate-300 hover:text-white transition-colors"
             >
               Subjects
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/schedules"
+              className={`px-3.5 py-1.5 rounded-full text-sm font-semibold transition-colors ${
+                isSchedulesActive
+                  ? "bg-[#4949a3] text-white"
+                  : "text-slate-300 hover:text-white"
+              }`}
+            >
+              Schedules
             </Link>
           </li>
           <li>

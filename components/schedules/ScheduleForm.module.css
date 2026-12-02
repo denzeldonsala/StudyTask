@@ -1,0 +1,155 @@
+/* Styles for the Add/Edit Schedule page. */
+
+.page {
+  --navy: #00105b;
+  --purple: #6061b6;
+  --lavender: #c6b5e0;
+  --cream: #fcf9ec;
+
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 2.5rem 1rem;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid var(--lavender);
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+
+.title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0;
+}
+
+.subtitle {
+  color: #5b5b7a;
+  margin: 0.25rem 0 1.5rem;
+}
+
+.messageBox {
+  background: #ffffff;
+  border: 2px dashed var(--lavender);
+  border-radius: 0.75rem;
+  padding: 3rem 1rem;
+  text-align: center;
+  color: #5b5b7a;
+}
+
+.errorBanner {
+  background: #fdecec;
+  border: 1px solid #f3b4b4;
+  color: #9b1c1c;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.label {
+  font-weight: 600;
+  color: var(--navy);
+  font-size: 0.9rem;
+}
+
+.input {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  font-size: 1rem;
+  color: #1e1e38;
+  background: #ffffff;
+  border: 1px solid #b9b3d6;
+  border-radius: 0.5rem;
+}
+
+.input:focus {
+  outline: 2px solid var(--purple);
+  outline-offset: 1px;
+  border-color: var(--purple);
+}
+
+.fieldError {
+  color: #b42318;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+/* Mobile: start and end time stack. Wider screens: side by side */
+.timeRow {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.cancelButton {
+  display: inline-block;
+  background: #ffffff;
+  color: var(--navy);
+  border: 1px solid var(--lavender);
+  padding: 0.65rem 1.25rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  margin-top: 1rem;
+}
+
+.actions .cancelButton {
+  margin-top: 0;
+}
+
+.cancelButton:hover {
+  background: var(--lavender);
+}
+
+.saveButton {
+  background: var(--purple);
+  color: #ffffff;
+  border: none;
+  padding: 0.65rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.saveButton:hover {
+  background: var(--navy);
+}
+
+.saveButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (min-width: 600px) {
+  .card {
+    padding: 2.25rem;
+  }
+
+  .timeRow {
+    flex-direction: row;
+  }
+}
