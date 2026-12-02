@@ -81,10 +81,10 @@ function TaskFormContent() {
   };
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-12">
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-sm">
+    <div className="max-w-2xl mx-auto px-4 py-6 sm:py-12">
+      <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-10 shadow-sm">
         {/* Form Title & Subtitle */}
-        <h1 className="text-2xl font-bold text-[#0b114d]">
+        <h1 className="text-xl sm:text-2xl font-bold text-[#0b114d]">
           {isEditMode ? "Edit Task" : "Add Task"}
         </h1>
         <p className="text-sm text-slate-500 mt-1 mb-6">
@@ -115,7 +115,7 @@ function TaskFormContent() {
                 setTitle(e.target.value);
                 setErrorMessage("");
               }}
-              className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg outline-none focus:border-[#5550be] transition-colors"
+              className="w-full min-w-0 px-3.5 py-2.5 text-base sm:text-sm border border-slate-300 rounded-lg outline-none focus:border-[#5550be] transition-colors"
             />
           </div>
 
@@ -133,7 +133,7 @@ function TaskFormContent() {
                 setSubject(e.target.value);
                 setErrorMessage("");
               }}
-              className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg outline-none focus:border-[#5550be] transition-colors"
+              className="w-full min-w-0 px-3.5 py-2.5 text-base sm:text-sm border border-slate-300 rounded-lg outline-none focus:border-[#5550be] transition-colors"
             />
           </div>
 
@@ -150,7 +150,7 @@ function TaskFormContent() {
                 setDueDate(e.target.value);
                 setErrorMessage("");
               }}
-              className="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-lg outline-none focus:border-[#5550be] transition-colors"
+              className="w-full min-w-0 px-3.5 py-2.5 text-base sm:text-sm border border-slate-300 rounded-lg outline-none focus:border-[#5550be] transition-colors"
             />
           </div>
 
@@ -171,16 +171,16 @@ function TaskFormContent() {
           )}
 
           {/* Action Buttons: Cancel and Save */}
-          <div className="flex items-center justify-end gap-3 mt-4 pt-2">
+          <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-3 mt-4 pt-2">
             <Link
               href="/tasks"
-              className="px-5 py-2.5 rounded-lg text-sm font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors"
+              className="w-full sm:w-auto text-center px-5 py-2.5 rounded-lg text-sm font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors"
             >
               Cancel
             </Link>
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-lg text-sm font-semibold bg-[#5550be] hover:bg-[#4742a7] text-white transition-colors"
+              className="w-full sm:w-auto px-6 py-2.5 rounded-lg text-sm font-semibold bg-[#5550be] hover:bg-[#4742a7] text-white transition-colors"
             >
               {isEditMode ? "Save Changes" : "Save Task"}
             </button>

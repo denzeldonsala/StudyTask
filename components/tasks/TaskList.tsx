@@ -87,31 +87,31 @@ export default function TaskList() {
   });
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
       {/* Header: Title, Subtitle, and Add Button */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-3xl font-bold text-[#0b114d]">Tasks</h1>
-          <p className="text-slate-500 mt-1">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#0b114d]">Tasks</h1>
+          <p className="text-sm sm:text-base text-slate-500 mt-1">
             Track what you need to finish and when it is due.
           </p>
         </div>
         <Link
           href="/tasks/form"
-          className="bg-[#5550be] hover:bg-[#4742a7] text-white px-5 py-2.5 rounded-lg text-sm font-semibold inline-flex items-center gap-1.5 transition-colors"
+          className="w-full sm:w-auto justify-center bg-[#5550be] hover:bg-[#4742a7] text-white px-5 py-2.5 rounded-lg text-sm font-semibold inline-flex items-center gap-1.5 transition-colors"
         >
           + Add Task
         </Link>
       </div>
 
       {/* Filter Tabs: All, Pending, Completed, Overdue */}
-      <div className="flex items-center gap-2.5 mb-7">
+      <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 mb-6 sm:mb-7">
         {(["all", "pending", "completed", "overdue"] as const).map((tab) => (
           <button
             key={tab}
             type="button"
             onClick={() => setFilter(tab)}
-            className={`px-4 py-1.5 rounded-full text-sm capitalize transition-all ${
+            className={`px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm capitalize transition-all ${
               filter === tab
                 ? tab === "overdue"
                   ? "bg-red-600 text-white font-semibold"
@@ -126,11 +126,11 @@ export default function TaskList() {
 
       {/* Content: Loading State, Empty State, or Task List */}
       {isLoading ? (
-        <div className="bg-white border border-dashed border-slate-300 rounded-xl p-12 text-center text-slate-500">
+        <div className="bg-white border border-dashed border-slate-300 rounded-xl p-8 sm:p-12 text-center text-slate-500">
           Loading tasks...
         </div>
       ) : filteredTasks.length === 0 ? (
-        <div className="bg-white border border-dashed border-slate-300 rounded-xl p-12 text-center">
+        <div className="bg-white border border-dashed border-slate-300 rounded-xl p-8 sm:p-12 text-center">
           <h3 className="text-lg font-semibold text-[#0b114d] mb-1">No tasks found</h3>
           <p className="text-sm text-slate-500 mb-4">
             {filter === "all"
@@ -172,27 +172,27 @@ export default function TaskList() {
       {/* Delete Confirmation Modal */}
       {taskToDelete && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40">
-          <div className="bg-white border border-slate-200 rounded-2xl max-w-sm w-full p-6 shadow-xl">
+          <div className="bg-white border border-slate-200 rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-xl">
             <h3 className="text-lg font-bold text-[#0b114d] mb-2">Delete Task</h3>
-            <p className="text-sm text-slate-600 mb-6 leading-relaxed">
+            <p className="text-sm text-slate-600 mb-6 leading-relaxed break-words">
               Are you sure you want to delete{" "}
               <span className="font-semibold text-slate-900">
                 &ldquo;{taskToDelete.title}&rdquo;
               </span>
               ? This action cannot be undone.
             </p>
-            <div className="flex items-center justify-end gap-3">
+            <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2.5 sm:gap-3">
               <button
                 type="button"
                 onClick={() => setTaskToDelete(null)}
-                className="px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors"
+                className="w-full sm:w-auto px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleConfirmDelete}
-                className="px-4 py-2 rounded-lg text-sm font-semibold bg-red-600 hover:bg-red-700 text-white shadow-sm transition-colors"
+                className="w-full sm:w-auto px-4 py-2 rounded-lg text-sm font-semibold bg-red-600 hover:bg-red-700 text-white shadow-sm transition-colors"
               >
                 Delete Task
               </button>
