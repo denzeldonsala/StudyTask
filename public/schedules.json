@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "subject": "Web Development",
+    "day": "Monday",
+    "startTime": "08:00",
+    "endTime": "10:00"
+  },
+  {
+    "id": 2,
+    "subject": "Database Systems",
+    "day": "Tuesday",
+    "startTime": "13:00",
+    "endTime": "15:00"
+  },
+  {
+    "id": 3,
+    "subject": "Software Engineering",
+    "day": "Thursday",
+    "startTime": "09:30",
+    "endTime": "11:00"
+  }
+]

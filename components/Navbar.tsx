@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 const NAV_LINKS = [
   { href: "/tasks", label: "Tasks" },
   { href: "/subjects", label: "Subjects" },
+  { href: "/schedules", label: "Schedules" },
   { href: "/overview", label: "Overview" },
   { href: "/progress", label: "Progress" },
 ];
@@ -32,14 +33,14 @@ export default function Navbar() {
 
         {/* Desktop Navigation Links */}
         <nav className="hidden sm:block" aria-label="Primary navigation">
-          <ul className="flex items-center gap-3 md:gap-6 list-none m-0 p-0">
+          <ul className="flex items-center gap-2 md:gap-5 list-none m-0 p-0">
             {NAV_LINKS.map(({ href, label }) => {
               const isActive = pathname.startsWith(href);
               return (
                 <li key={href}>
                   <Link
                     href={href}
-                    className={`px-3.5 py-1.5 rounded-full text-sm transition-colors ${
+                    className={`px-3 md:px-3.5 py-1.5 rounded-full text-sm transition-colors ${
                       isActive
                         ? "bg-[#4949a3] text-white font-semibold"
                         : "text-slate-300 hover:text-white font-medium"
